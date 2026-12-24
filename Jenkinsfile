@@ -37,7 +37,7 @@ pipeline {
         CI                  = 'true'   // activates JUnit reporter + standalone output
         SKIP_ENV_VALIDATION = '1'      // bypass @t3-oss/env-nextjs in CI (never in prod container)
         NEXT_PUBLIC_APP_NAME = 'UGT VoiceCare'
-        // NOTIFY_EMAIL and SMTP_FROM must be set in
+        // NOTIFY_EMAIL and NOTIFY_FROM must be set in
         // Manage Jenkins → System → Global properties → Environment variables
         // NEXT_PUBLIC_BASE_PATH / NEXT_PUBLIC_APP_URL are resolved per-branch
         // inside script {} in the Docker Build stage — NOT here (values differ per branch)
@@ -323,7 +323,7 @@ pipeline {
     }
 
     // ── Notifications & Cleanup ────────────────────────────────────────────
-    // NOTIFY_EMAIL + SMTP_FROM come from Jenkins Global env vars — never hardcode.
+    // NOTIFY_EMAIL + NOTIFY_FROM come from Jenkins Global env vars — never hardcode.
     post {
         success {
             emailext(
@@ -338,7 +338,7 @@ pipeline {
                     <p><a href="${env.BUILD_URL}">View Build Details</a></p>
                 """,
                 to: "${NOTIFY_EMAIL}",
-                from: "Jenkins CI <${env.SMTP_FROM}>",
+                from: "Jenkins CI <${env.NOTIFY_FROM}>",
                 mimeType: 'text/html'
             )
         }
@@ -355,7 +355,7 @@ pipeline {
                     <p><a href="${env.BUILD_URL}">View Build Details</a></p>
                 """,
                 to: "${NOTIFY_EMAIL}",
-                from: "Jenkins CI <${env.SMTP_FROM}>",
+                from: "Jenkins CI <${env.NOTIFY_FROM}>",
                 mimeType: 'text/html'
             )
         }
@@ -372,7 +372,7 @@ pipeline {
                     <p><a href="${env.BUILD_URL}">View Build Details</a></p>
                 """,
                 to: "${NOTIFY_EMAIL}",
-                from: "Jenkins CI <${env.SMTP_FROM}>",
+                from: "Jenkins CI <${env.NOTIFY_FROM}>",
                 mimeType: 'text/html'
             )
         }
@@ -389,7 +389,7 @@ pipeline {
                     <p><a href="${env.BUILD_URL}">View Build Details</a></p>
                 """,
                 to: "${NOTIFY_EMAIL}",
-                from: "Jenkins CI <${env.SMTP_FROM}>",
+                from: "Jenkins CI <${env.NOTIFY_FROM}>",
                 mimeType: 'text/html'
             )
         }
