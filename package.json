@@ -69,11 +69,12 @@
   },
   "overrides": {
     "deepmerge-ts": "^8.0.2",
-    "mysql2": "^3.24.5",
+    "mysql2": "^3.27.0",
     "undici": "^7.30.1",
     "@azure/msal-node": "^7.1.1",
     "vite": "^8.3.5",
     "@vitest/mocker": "^4.1.12",
-    "fast-uri": "^3.1.9"
+    "fast-uri": "^3.1.9",
+    "effect": "^3.22.5"
   }
 }
