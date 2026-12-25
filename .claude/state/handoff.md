@@ -1,14 +1,18 @@
 # Handoff
 
-Last updated: 2026-10-26
+Last updated: 2026-12-25
 
 ## In progress
 
-- Nothing in progress — `/guide` + Next.js 16.4.3 live on DEV (#41/#42) and prod (#15, health OK).
+- Nothing in progress — `/guide` + Next.js 16.4.3 on prod (#15). DEV (#46, 2026-12-25) also has the
+  dependency update below, which is **not on prod yet**.
   Owner QA of the staff view via SSO still open — see Next.
 
 ## Next
 
+- **Release the dependency update first**: prod still runs `better-auth` 1.7.2, which has critical
+  advisories (login). Before merging `develop` → `main`, try SSO login/logout and the staff inbox on
+  DEV — neither was tested after the update.
 - **Portal is live on prod**: owner QA of the staff view via SSO; tell employees the new link / QR
   (`…/ugt-voice-platform/` now opens the form). Employees who filed via SSO before lose "my tickets".
 - Portal follow-ups skipped for speed: "request a new secret" button, HR match badge in the inbox list,
@@ -26,7 +30,7 @@ Last updated: 2026-10-26
 - **Gemini / PDPA**: complaint text (incl. anonymous) goes to Google Gemini when `GEMINI_API_KEY` is
   set — Compliance/DPO to confirm, or remove the key. `/api/ai/*` only checks cookie presence.
 - OWASP: two reviewed suppressions (`braces`, `sprintf-js`) — remove when fixed versions ship.
-- `npm audit` = 0 since 2026-10-26 via `package.json` overrides (`undici`, `vite`, `@vitest/mocker`,
+- `npm audit` = 0 (2026-12-25, `develop`) via `package.json` overrides (`effect`, `mysql2`, `undici`, `vite`, `@vitest/mocker`,
   `@azure/msal-node` 7 — only under `@types/mssql`, `fast-uri` 3.1.9). Drop each override once its
   parent ships the fix; bump `vitest` itself with npm 11 (`npx npm@11 install`), npm 10.9 crashes.
 - `/setup-matt-pocock-skills` has not been run; run it before the first `/grill-with-docs`.
@@ -49,6 +53,10 @@ Last updated: 2026-10-26
 
 ## Done (newest first — older chunks condensed; full detail in git log + docs/project-context/)
 
+- 2026-12-25 **Dependency advisories** (PR #2, `2bd38d4`): `better-auth` 1.7.32, `vite` 8.4.6,
+  `cross-spawn` 7.1.2 (critical) · `next` 16.5.3 · `tedious` 20.6.0 · override `effect` new, `mysql2`
+  raised · Prisma stays 7.9.1. 1261 tests pass; DEV #46 OWASP + Quality Gate pass, health OK.
+- 2026-12-24 Build mail uses `NOTIFY_FROM` instead of `SMTP_FROM` (PR #1, `Jenkinsfile`).
 - 2026-10-26 **`/guide` — employee user guide without login** (`src/app/guide/page.tsx`,
   `PublicPortal.tsx:PortalGuide` → `RoleGuidesSection.tsx:EmployeeGuideBody`, `PUBLIC_PATHS`), third tab
   in `PortalHeader`; guide text fixed to the no-login flow (chat name, code dashes, attachments);
