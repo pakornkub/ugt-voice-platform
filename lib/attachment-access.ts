@@ -57,6 +57,6 @@ export async function fileCaller(
   return {
     userId: viewer.userId,
     label: viewer.userId,
-    mayUseTicket: async (ticketId) => ticketId === viewer.publicTicketId,
+    mayUseTicket: (ticketId) => Promise.resolve(ticketId === viewer.publicTicketId),
   };
 }

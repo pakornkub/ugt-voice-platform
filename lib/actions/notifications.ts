@@ -51,11 +51,10 @@ export async function markAllNotificationsAsRead(): Promise<NotificationItem[]> 
   // One upsert per row in a transaction: a row another tab just created is a no-op instead of
   // rolling back the whole batch (SQL Server has no skipDuplicates); real failures surface.
   for (let i = 0; i < unread.length; i += CHUNK) {
-    await prisma.$transaction(
-      unread
-        .slice(i, i + CHUNK)
-        .map((notificationId) => markReadUpsert(notificationId, viewer.userId))
-    );
+    const batch = unread
+      .slice(i, i + CHUNK)
+      .map((notificationId) => markReadUpsert(notificationId, viewer.userId));
+    await prisma.$transaction(batch); // NOSONAR typescript:S9382 — one bounded batch at a time
   }
   return items.map((n) => ({ ...n, read: true }));
 }

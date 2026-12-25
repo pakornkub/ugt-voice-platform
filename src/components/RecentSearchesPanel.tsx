@@ -273,9 +273,13 @@ const RecentSearchesPanelContent: React.FC<Readonly<Omit<RecentSearchesPanelProp
   const handleCopy = (code: string | undefined, e: React.MouseEvent) => {
     e.stopPropagation();
     if (!code) return;
-    navigator.clipboard.writeText(code);
-    setCopiedCode(code);
-    setTimeout(() => setCopiedCode(null), 1800);
+    navigator.clipboard
+      .writeText(code)
+      .then(() => {
+        setCopiedCode(code);
+        setTimeout(() => setCopiedCode(null), 1800);
+      })
+      .catch((error) => console.error('copy failed', error));
   };
 
   const handleItemClick = (item: RecentSearchItem) => {

@@ -122,7 +122,7 @@ describe('heuristics in English', () => {
       suggestedUrgency: th.suggestedUrgency,
     });
     expect(en.reasoning).not.toMatch(THAI);
-    expect(en.keywords.length).toBe(th.keywords.length);
+    expect(en.keywords).toHaveLength(th.keywords.length);
     for (const keyword of en.keywords) expect(keyword).not.toMatch(THAI);
     expect(en).not.toHaveProperty('terms');
     expect(en).not.toHaveProperty('en');

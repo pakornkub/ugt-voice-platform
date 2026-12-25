@@ -105,7 +105,7 @@ export async function uploadTicketFiles(
 ): Promise<UploadFailure[]> {
   const failures: UploadFailure[] = [];
   for (const file of files) {
-    const failure = await uploadOne(file, ticketId, timelineLogId);
+    const failure = await uploadOne(file, ticketId, timelineLogId); // NOSONAR typescript:S9382 — files go up one by one
     if (failure) failures.push({ id: globalThis.crypto.randomUUID(), ...failure });
   }
   return failures;

@@ -274,7 +274,7 @@ function useSubmitFlow({ values, pendingFiles, onTicketCreated, portal }: Submit
   const handleRetryUploads = () => {
     if (!createdTicket) return;
     setIsRetryingUploads(true);
-    uploadTicketFiles(
+    void uploadTicketFiles(
       createdTicket.id,
       uploadFailures.map((failure) => failure.file)
     )
@@ -385,7 +385,7 @@ export function useSubmitForm(
   const applySampleText = (sampleTitle: string, sampleDescription: string) => {
     content.setTitle(sampleTitle);
     content.setDescription(sampleDescription);
-    ai.suggest(sampleTitle, sampleDescription);
+    void ai.suggest(sampleTitle, sampleDescription);
   };
 
   // "Submit another record": back to an empty form (identity and classification stay as they were).
