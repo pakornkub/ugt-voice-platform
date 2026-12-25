@@ -4,7 +4,7 @@ Last updated: 2026-12-25
 
 ## In progress
 
-- Nothing in progress — `/guide` + Next.js 16.4.3 on prod (#15). DEV (#46, 2026-12-25) also has the
+- Nothing in progress — `/guide` + Next.js 16.4.3 on prod (last build #17). DEV (#46, 2026-12-25) also has the
   dependency update below, which is **not on prod yet**.
   Owner QA of the staff view via SSO still open — see Next.
 
@@ -12,7 +12,9 @@ Last updated: 2026-12-25
 
 - **Release the dependency update first**: prod still runs `better-auth` 1.7.2, which has critical
   advisories (login). Before merging `develop` → `main`, try SSO login/logout and the staff inbox on
-  DEV — neither was tested after the update.
+  DEV — neither was tested after the update. Release PR: #4 (`develop` → `main`, merge commit).
+- **Prod Quality Gate allows 10 new issues, DEV allows 50** — a green DEV build does not prove prod
+  passes. Check the `ugt-voice-platform-dev` count in SonarQube before merging to `main`.
 - **Portal is live on prod**: owner QA of the staff view via SSO; tell employees the new link / QR
   (`…/ugt-voice-platform/` now opens the form). Employees who filed via SSO before lose "my tickets".
 - Portal follow-ups skipped for speed: "request a new secret" button, HR match badge in the inbox list,
@@ -53,6 +55,9 @@ Last updated: 2026-12-25
 
 ## Done (newest first — older chunks condensed; full detail in git log + docs/project-context/)
 
+- 2026-12-25 **SonarQube issues** (27 open on DEV; most from rules S9382/S9383, new since the last prod
+  scan): dropped promises marked `void`, `forEachSequential` in `lib/actions/gatekeeper.ts`; the two
+  copy buttons say "copied" only after the clipboard accepted the text.
 - 2026-12-25 **Dependency advisories** (PR #2, `2bd38d4`): `better-auth` 1.7.32, `vite` 8.4.6,
   `cross-spawn` 7.1.2 (critical) · `next` 16.5.3 · `tedious` 20.6.0 · override `effect` new, `mysql2`
   raised · Prisma stays 7.9.1. 1261 tests pass; DEV #46 OWASP + Quality Gate pass, health OK.

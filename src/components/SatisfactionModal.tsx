@@ -229,7 +229,7 @@ export const SatisfactionModal: React.FC<Readonly<SatisfactionModalProps>> = ({
   const showSuccess = (updated: ComplaintTicket) => {
     // Trigger confetti celebration
     try {
-      confetti({
+      void confetti({
         particleCount: 80,
         spread: 70,
         origin: { y: 0.6 },

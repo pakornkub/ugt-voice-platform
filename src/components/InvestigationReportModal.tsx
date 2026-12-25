@@ -758,11 +758,13 @@ export const InvestigationReportModal: React.FC<Readonly<InvestigationReportModa
   };
 
   const handleCopySummary = () => {
-    navigator.clipboard.writeText(
-      buildTextSummary(ticket, reportDocNo, currentDateFormatted, tr, lang)
-    );
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    navigator.clipboard
+      .writeText(buildTextSummary(ticket, reportDocNo, currentDateFormatted, tr, lang))
+      .then(() => {
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
+      })
+      .catch((error) => console.error('copy failed', error));
   };
 
   const copyLabel = copied

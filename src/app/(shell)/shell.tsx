@@ -195,7 +195,7 @@ export default function Shell({
   // "not found" exactly like an unknown one.
   const openTrackingByCode = useCallback(
     (code: string) => {
-      getTicketByTrackingCode(code)
+      void getTicketByTrackingCode(code)
         .catch(() => null)
         .then((found) => showTrackingResult(code, found));
     },

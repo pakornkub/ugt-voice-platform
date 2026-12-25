@@ -75,7 +75,7 @@ const RecommendationHeader: React.FC<Readonly<{ confidence: number; onDismiss: (
 
 interface ApplyCategoryButtonProps {
   suggested: GrievanceCategory;
-  suggestedUrgency?: AICategorySuggestionResult['suggestedUrgency'];
+  suggestedUrgency?: NonNullable<AICategorySuggestionResult['suggestedUrgency']>;
   currentCategory: GrievanceCategory;
   onApply: (category: GrievanceCategory) => void;
 }
