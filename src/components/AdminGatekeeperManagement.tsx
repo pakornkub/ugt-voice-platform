@@ -326,7 +326,7 @@ function useGatekeeperPanel(
       confirmLabel: tr('Remove', 'ลบรายชื่อ'),
       isDestructive: true,
       onConfirm: () => {
-        saveConfig(
+        void saveConfig(
           { officers: removal.officers },
           tr(
             `Removed "${target.name}" from the Gatekeeper list`,
@@ -395,7 +395,7 @@ function useGatekeeperPanel(
       ),
       confirmLabel: tr('Reset to defaults', 'รีเซ็ตค่าเริ่มต้น'),
       onConfirm: () => {
-        run(
+        void run(
           resetGatekeeperConfigsToDefault,
           setConfigs,
           tr(
@@ -570,7 +570,7 @@ function useExecutivePanel(
       confirmLabel: tr('Remove', 'ลบรายชื่อ'),
       isDestructive: true,
       onConfirm: () => {
-        run(
+        void run(
           () => deleteExecutiveMember(id),
           setExecutives,
           tr(`Removed executive "${name}"`, `ลบรายชื่อผู้บริหาร "${name}" เรียบร้อยแล้ว`)
@@ -588,7 +588,7 @@ function useExecutivePanel(
       ),
       confirmLabel: tr('Reset to defaults', 'รีเซ็ตค่าเริ่มต้น'),
       onConfirm: () => {
-        run(
+        void run(
           resetExecutivesToDefault,
           setExecutives,
           tr(
@@ -781,7 +781,7 @@ function useHrAdminPanel(
       newStatus === 'active'
         ? tr('Active', 'พร้อมปฏิบัติงาน (Active)')
         : tr('Inactive', 'พักสถานะ (Inactive)');
-    run(
+    void run(
       () => updateHrAdminMember(admin.id, { status: newStatus }),
       setHrAdmins,
       tr(`Officer status changed to ${statusLabel}`, `เปลี่ยนสถานะเจ้าหน้าที่เป็น ${statusLabel}`)
@@ -803,7 +803,7 @@ function useHrAdminPanel(
       confirmLabel: tr('Remove', 'ลบรายชื่อ'),
       isDestructive: true,
       onConfirm: () => {
-        run(
+        void run(
           () => deleteHrAdminMember(id),
           setHrAdmins,
           tr(`Removed HR Admin "${name}"`, `ลบรายชื่อเจ้าหน้าที่ HR Admin "${name}" เรียบร้อยแล้ว`)
@@ -821,7 +821,7 @@ function useHrAdminPanel(
       ),
       confirmLabel: tr('Reset to defaults', 'รีเซ็ตค่าเริ่มต้น'),
       onConfirm: () => {
-        run(
+        void run(
           resetHrAdminsToDefault,
           setHrAdmins,
           tr(

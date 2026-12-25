@@ -80,6 +80,18 @@ describe('InvestigationReportModal', () => {
     expect(byId('btn-copy-report-summary')).toHaveTextContent('คัดลอกแล้ว');
   });
 
+  it('does not claim the summary was copied when the clipboard refuses', async () => {
+    const user = userEvent.setup();
+    vi.spyOn(navigator.clipboard, 'writeText').mockRejectedValue(new Error('denied'));
+    const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+    renderReport();
+
+    await user.click(byId('btn-copy-report-summary'));
+
+    expect(errorSpy).toHaveBeenCalledWith('copy failed', expect.any(Error));
+    expect(byId('btn-copy-report-summary')).not.toHaveTextContent('คัดลอกแล้ว');
+  });
+
   it.each([
     ['anonymous', 'ไม่ระบุตัวตน (100% Anonymous Protected)'],
     ['confidential_restricted', 'ปกปิดตัวตนพิเศษ (Confidential Restricted)'],

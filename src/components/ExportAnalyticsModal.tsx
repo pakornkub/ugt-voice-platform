@@ -140,12 +140,12 @@ export const ExportAnalyticsModal: React.FC<Readonly<ExportAnalyticsModalProps>>
 
   const openSqlStudio = () => {
     setActiveTab('sql_studio');
-    if (!sqlResult) runSelectedReport(selectedReportId);
+    if (!sqlResult) void runSelectedReport(selectedReportId);
   };
 
   const selectReport = (reportId: ReportId) => {
     setSelectedReportId(reportId);
-    runSelectedReport(reportId);
+    void runSelectedReport(reportId);
   };
 
   return (

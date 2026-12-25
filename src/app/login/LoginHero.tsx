@@ -40,7 +40,7 @@ export function LoginHero() {
           'พนักงานกำลังพูดคุยกันภายใต้โล่ปกป้อง'
         )}
         fill
-        priority
+        preload
         unoptimized
         sizes="(min-width: 1024px) 50vw, 100vw"
         className="object-cover object-top"

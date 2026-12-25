@@ -93,9 +93,9 @@ describe('statusChangeRow', () => {
   });
 
   it('passes a missing submitter address through as null', () => {
-    expect(statusChangeRow({ ...ticket, submitterEmail: null }, 'closed', 'x').recipientEmail).toBe(
-      null
-    );
+    expect(
+      statusChangeRow({ ...ticket, submitterEmail: null }, 'closed', 'x').recipientEmail
+    ).toBeNull();
   });
 });
 

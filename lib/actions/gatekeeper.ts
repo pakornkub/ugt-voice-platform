@@ -60,6 +60,13 @@ export async function getDepartmentGatekeeperConfigs(): Promise<
   return listConfigs();
 }
 
+/** One write at a time: the statements of an interactive transaction share one connection. */
+async function forEachSequential<T>(items: readonly T[], write: (item: T) => Promise<void>) {
+  for (const item of items) {
+    await write(item); // NOSONAR typescript:S9382 — sequential on purpose
+  }
+}
+
 export async function updateDepartmentGatekeeperConfig(
   category: GrievanceCategory,
   updates: Partial<DepartmentGatekeeperConfig>
@@ -89,7 +96,7 @@ export async function updateDepartmentGatekeeperConfig(
       where: { id: { in: [...existingIds].filter((id) => !keptIds.has(id)) } },
       data: { isDeleted: true, isActive: false, updatedBy: viewer.userId },
     });
-    for (const { id, ...officer } of next) {
+    await forEachSequential(next, async ({ id, ...officer }) => {
       if (existingIds.has(id)) {
         await tx.gatekeeperOfficer.update({
           where: { id },
@@ -100,7 +107,7 @@ export async function updateDepartmentGatekeeperConfig(
           data: { ...officer, category: cat, createdBy: viewer.userId, updatedBy: viewer.userId },
         });
       }
-    }
+    });
   });
   writeAudit(viewer, AUDIT_ACTIONS.ROSTERS_UPDATE, {
     roster: 'gatekeepers',
@@ -121,7 +128,7 @@ export async function resetGatekeeperConfigsToDefault(): Promise<
       where: LIVE,
       data: { isDeleted: true, isActive: false, updatedBy: viewer.userId },
     });
-    for (const cfg of Object.values(INITIAL_GATEKEEPER_CONFIGS)) {
+    await forEachSequential(Object.values(INITIAL_GATEKEEPER_CONFIGS), async (cfg) => {
       await tx.departmentGatekeeperConfig.update({
         where: { category: cfg.category },
         data: {
@@ -141,7 +148,7 @@ export async function resetGatekeeperConfigsToDefault(): Promise<
           updatedBy: viewer.userId,
         })),
       });
-    }
+    });
   });
   writeAudit(viewer, AUDIT_ACTIONS.CONFIG_RESET, { config: 'gatekeepers' });
   return listConfigs();

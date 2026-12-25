@@ -424,7 +424,7 @@ interface WorkflowUpdates {
   attachmentName?: string;
   urgency?: UrgencyLevel;
   riskSeverity?: ComplaintTicket['riskSeverity'];
-  rootCauseCategory?: ComplaintTicket['rootCauseCategory'];
+  rootCauseCategory?: NonNullable<ComplaintTicket['rootCauseCategory']>;
   preventiveActionPlan?: string;
   clusterGroup?: string;
 }
