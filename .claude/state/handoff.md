@@ -1,18 +1,14 @@
 # Handoff
 
-Last updated: 2026-12-25
+Last updated: 2026-12-29
 
 ## In progress
 
-- Nothing in progress — `/guide` + Next.js 16.4.3 on prod (last build #17). DEV (#46, 2026-12-25) also has the
-  dependency update below, which is **not on prod yet**.
+- Nothing in progress — the dependency update and the SonarQube fixes are on prod (build #18, 2026-12-25).
   Owner QA of the staff view via SSO still open — see Next.
 
 ## Next
 
-- **Release the dependency update first**: prod still runs `better-auth` 1.7.2, which has critical
-  advisories (login). Before merging `develop` → `main`, try SSO login/logout and the staff inbox on
-  DEV — neither was tested after the update. Release PR: #4 (`develop` → `main`, merge commit).
 - **Prod Quality Gate allows 10 new issues, DEV allows 50** — a green DEV build does not prove prod
   passes. Check the `ugt-voice-platform-dev` count in SonarQube before merging to `main`.
 - **Portal is live on prod**: owner QA of the staff view via SSO; tell employees the new link / QR
@@ -55,6 +51,8 @@ Last updated: 2026-12-25
 
 ## Done (newest first — older chunks condensed; full detail in git log + docs/project-context/)
 
+- 2026-12-25 **Released to prod** (PR #4, `82d4158`, prod #18): the three items below. OWASP + Quality Gate
+  pass, 0 new issues, health OK; the owner confirmed SSO login/logout on DEV and prod.
 - 2026-12-25 **SonarQube issues** (27 open on DEV; most from rules S9382/S9383, new since the last prod
   scan): dropped promises marked `void`, `forEachSequential` in `lib/actions/gatekeeper.ts`; the two
   copy buttons say "copied" only after the clipboard accepted the text.
